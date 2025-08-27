@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: oauth2-authorization-server
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5555/oauth2db
+    username: oauth2
+    password: oauth2
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+
+  # register client
+  security:
+    user:
+      name: user
+      password: password
+    oauth2:
+      authorizationserver:
+        client:
+          oidc-client:
+            registration:
+              client-id: "oidc-client"
+              client-secret: "{noop}secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              #                - "client_secret_post"
+              authorization-grant-types:
+                - "authorization_code" # need user interaction and secure for public api
+                - "refresh_token" # for refresh token
+                - "client_credentials" # for machine and machine communication (no need user interaction)
+              redirect-uris:
+                - "http://127.0.0.1:3000/login/oauth2/code/oidc-client"
+                - "http://34.1.1.1:3000/login/oauth2/code/oidc-client"
+                - "https://flashfin.com/login/oauth2/code/oidc-client"
+              post-logout-redirect-uris:
+                - "http://127.0.0.1:8080/"
+              scopes:
+                - "openid"
+                - "profile"
+            require-authorization-consent: true
+
+server:
+  servlet:
+    context-path: /identity
+
+  port: 8888

@@ -1,0 +1,22 @@
+services:
+  oauth2-db:
+    image: postgres:16-alpine # Using a lightweight Postgres image
+    container_name: oauth2-db
+    restart: always # Ensures the container restarts if it stops
+    environment:
+      POSTGRES_DB: oauth2db # Sets the default database name
+      POSTGRES_USER: oauth2 # Sets the default database user
+      POSTGRES_PASSWORD: oauth2 # Sets the default database password
+    ports:
+      - "5555:5432" # Maps host port 5555 to container port 5432
+    volumes:
+      - oauth2_data:/var/lib/postgresql/data # Mounts the named volume to the data directory
+    networks:
+      - oauth2_network # Connects the service to the custom network
+
+volumes:
+  oauth2_data: # Defines a named volume for PostgreSQL data persistence
+
+networks:
+  oauth2_network: # Defines a custom bridge network
+    driver: bridge # Specifies the network driver
