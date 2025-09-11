@@ -17,39 +17,27 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
-
-  # register client
   security:
-    user:
-      name: user
-      password: password
     oauth2:
-      authorizationserver:
-        client:
-          oidc-client:
-            registration:
-              client-id: "oidc-client"
-              client-secret: "{noop}secret"
-              client-authentication-methods:
-#                - "client_secret_basic"
-                - "client_secret_post"
-              authorization-grant-types:
-                - "authorization_code" # need user interaction and secure for public api
-                - "refresh_token" # for refresh token
-                - "client_credentials" # for machine and machine communication (no need user interaction)
-              redirect-uris:
-                - "http://127.0.0.1:3000/login/oauth2/code/oidc-client"
-                - "http://34.1.1.1:3000/login/oauth2/code/oidc-client"
-                - "https://flashfin.com/login/oauth2/code/oidc-client"
-              post-logout-redirect-uris:
-                - "http://127.0.0.1:8080/"
-              scopes:
-                - "openid"
-                - "profile"
-            require-authorization-consent: true
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:9999
+
+  servlet:
+    multipart:
+      max-request-size: 10MB
+      max-file-size: 10MB
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: dev.vandeth@gmail.com
+    password: duuf wtgf nobv hggc
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
-  servlet:
-    context-path: /identity
-
-  port: 8888
+  port: 9999
